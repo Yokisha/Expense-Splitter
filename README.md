@@ -1,16 +1,14 @@
-# expense_splitter
+# Expense App
 
-A new Flutter project.
+A mobile app for keeping to a monthly budget. You add expenses by category, see them on a chart, and compare your spending with what is left. At the end of a month, the balance can be carried forward or moved to savings.
 
-## Getting Started
+The repo is called Expense-Splitter, but the app does not split bills between people.
 
-This project is a starting point for a Flutter application.
+Made with Flutter. Sign-in and data use Supabase, and the charts use fl_chart.
 
-A few resources to get you started if this is your first Flutter project:
+## Run it
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
