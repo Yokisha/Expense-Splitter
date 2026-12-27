@@ -18,10 +18,10 @@ dependencies:
 
   # Charts & Storage
   fl_chart: ^0.69.0
-  shared_preferences: ^2.3.2   # ✅ latest compatible version
+  shared_preferences: ^2.3.2
 
   # Backend
-  supabase_flutter: ^2.3.4      # ✅ latest Supabase SDK
+  supabase_flutter: ^2.3.4
   
 
 dev_dependencies:
