@@ -19,7 +19,7 @@ class BudgetProvider extends ChangeNotifier {
   double get remainingBudget =>
       _monthlyBudget - _monthlySavings - totalExpenses;
 
-  /// 🔹 Load data from local storage
+  /// Load data from local storage
   Future<void> loadData() async {
     final prefs = await SharedPreferences.getInstance();
     _monthlyBudget = prefs.getDouble("monthlyBudget") ?? 0;
@@ -36,7 +36,7 @@ class BudgetProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// 🔹 Save data
+  /// Save data
   Future<void> _saveData() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble("monthlyBudget", _monthlyBudget);
@@ -45,7 +45,7 @@ class BudgetProvider extends ChangeNotifier {
     await prefs.setString("expenses", jsonEncode(_expenses));
   }
 
-  /// 🔹 Set monthly budget + savings
+  /// Set monthly budget + savings
   void setBudgetAndSavings(double budget, double savings) {
     _monthlyBudget = budget;
     _monthlySavings = savings;
@@ -54,14 +54,14 @@ class BudgetProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// 🔹 Add expense
+  /// Add expense
   void addExpense(String category, double amount) {
     _expenses[category] = (_expenses[category] ?? 0) + amount;
     _saveData();
     notifyListeners();
   }
 
-  /// 🔹 Close month
+  /// Close month
   void closeMonth({required bool addToSavings, required double newBudget, required double newSavings}) {
     if (addToSavings) {
       _yearlySavings += remainingBudget;

@@ -30,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _loading = true);
 
     try {
-      // ✅ Login using email + password
+      // Login using email + password
       final res = await Supabase.instance.client.auth.signInWithPassword(
         email: email,
         password: password,
@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
       if (res.session != null) {
         _showMessage("Login successful!", Colors.green);
 
-        // ✅ Navigate to MainPage
+        // Navigate to MainPage
         final username = res.user?.userMetadata?['username'] ??
             res.user?.email?.split('@').first ??
             "User";

@@ -29,7 +29,7 @@ class _ProfilePageState extends State<ProfilePage> {
     _loadData();
   }
 
-  /// 🔹 Load data from SharedPreferences
+  /// Load data from SharedPreferences
   Future<void> _loadData() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -47,7 +47,7 @@ class _ProfilePageState extends State<ProfilePage> {
     });
   }
 
-  /// 🔹 Save state to SharedPreferences
+  /// Save state to SharedPreferences
   Future<void> _saveData() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString("expenses", jsonEncode(_localExpenses));
@@ -66,7 +66,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return _monthlyBudget! - _monthlySavings - totalExpenses;
   }
 
-  /// 🔹 Add new expense
+  /// Add new expense
   void _addExpense() {
     String category = "";
     String amountStr = "";
@@ -137,7 +137,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  /// 🔹 Set monthly budget and savings
+  /// Set monthly budget and savings
   void _setBudgetAndSavings() {
     String budgetStr = "";
     String savingsStr = "";
@@ -189,7 +189,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  /// 🔹 Reset all monthly data
+  /// Reset all monthly data
   Future<void> _resetAll() async {
     setState(() {
       _localExpenses.clear();
@@ -199,7 +199,7 @@ class _ProfilePageState extends State<ProfilePage> {
     await _saveData();
   }
 
-  /// 🔹 End of month logic
+  /// End of month logic
   void _showEndOfMonthChoiceDialog() {
     if (remainingBudget <= 0) {
       _resetAll();
@@ -217,7 +217,7 @@ class _ProfilePageState extends State<ProfilePage> {
           style: GoogleFonts.newsreader(fontSize: 16),
         ),
         actions: [
-          /// 🔹 Add to savings
+          /// Add to savings
           TextButton(
             onPressed: () async {
               setState(() {
@@ -229,7 +229,7 @@ class _ProfilePageState extends State<ProfilePage> {
             child: const Text("Add to Savings"),
           ),
 
-          /// 🔹 Carry forward with new budget + new savings
+          /// Carry forward with new budget + new savings
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);

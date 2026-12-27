@@ -9,7 +9,7 @@ import 'main_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ✅ Initialize Supabase
+  // Initialize Supabase
   await Supabase.initialize(
     url: "https://kpnyucckosdseppkzygk.supabase.co",
     anonKey:
@@ -36,7 +36,7 @@ class ExpenseSplitterApp extends StatelessWidget {
   }
 }
 
-/// ✅ AuthGate: Decides whether to show LoginPage or MainPage
+/// AuthGate: Decides whether to show LoginPage or MainPage
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
@@ -61,7 +61,7 @@ class AuthGate extends StatelessWidget {
   }
 }
 
-/// ✅ Example MainPage with Logout Button
+/// Example MainPage with Logout Button
 class MainPage extends StatelessWidget {
   final String username;
   const MainPage({super.key, required this.username});

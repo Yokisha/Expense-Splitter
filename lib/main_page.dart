@@ -128,7 +128,7 @@ class _MainPageState extends State<MainPage> {
     );
   }
 
-  /// 🔹 Close month logic
+  /// Close month logic
   void _closeMonth() {
     final leftover = monthlySavings;
 
