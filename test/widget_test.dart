@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('App loads login page', (WidgetTester tester) async {
     // Build our app and trigger a frame
-    await tester.pumpWidget(const ExpenseSplitterApp() as Widget);  // ✅ Correct class
+    await tester.pumpWidget(const ExpenseSplitterApp() as Widget);
 
     // Check if LoginPage is shown (looks for "Login" text)
     expect(find.text('Login'), findsOneWidget);
